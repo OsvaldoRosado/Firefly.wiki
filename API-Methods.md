@@ -20,6 +20,7 @@ The data payload is defined by the data type **FFPresentation**.
     /api/uploadPresentation
 This POST endpoint generates a Firefly presentation from a presentation file (e.g. pptx).
 
-This endpoint expects arguments name and presentation, where name is the name of the presentation to upload, and presentation is the actual file of the presentation. This endpoint expects this data to be multipart/form-data encoded. On success, the generated presentation object will be returned. 
+This endpoint expects arguments name and presentation, where name is the name of the presentation to upload, and presentation is the actual file of the presentation.  
+This endpoint expects this data to be multipart/form-data encoded. On success, the generated presentation object will be returned. 
 
 The data payload is defined by the data type **FFPresentation**.
