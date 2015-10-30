@@ -1,0 +1,25 @@
+This document will list currently implemented API endpoints. Given the current state of development, not all of them may have made their way to the master branch yet.
+
+# How to Use
+All API endpoints are accessible from `FIREFLY_SERVER/api/METHOD`.
+
+If you aren't running your own server, `FIREFLY_SERVER` will be http://onfirefly.ws  
+If you are running your own server, see Running Firefly on Your Own(page not ready).
+
+All endpoints make responses in the form `{success:boolean, data:any}`  
+For successful responses, the data object typically follows a data type defined in [/shared/data-types.ts](https://github.com/OsvaldoRosado/Firefly/blob/master/shared/data-types.ts)
+
+# Presentation Endpoints
+###getPresentationFromID (GET)
+    /api/getPresentationFromID/:id
+This GET endpoint provides presentation info for a given presentation ID. 
+
+The data payload is defined by the data type **FFPresentation**.
+
+###uploadPresentation (POST)
+    /api/uploadPresentation
+This POST endpoint generates a Firefly presentation from a presentation file (e.g. pptx).
+
+This endpoint expects arguments name and presentation, where name is the name of the presentation to upload, and presentation is the actual file of the presentation. This endpoint expects this data to be multipart/form-data encoded. On success, the generated presentation object will be returned. 
+
+The data payload is defined by the data type **FFPresentation**.
