@@ -42,7 +42,7 @@ This GET endpoint will return information about the currently logged in user. If
 The data payload is defined by the type **FFUser**.
 
 #Presentation Instance Endpoints
-###login(GET) - AUTH REQUIRED
+###generatePresentationInstance(GET) - AUTH REQUIRED
     /api/generatePresentationInstance/:presid
 This GET endpoint will generate a new instance or "showing" of a given presentation, for live synchronization with viewers.
 
