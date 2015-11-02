@@ -40,3 +40,10 @@ This GET endpoint will end any user sessions stored on the user's session cookie
 This GET endpoint will return information about the currently logged in user. If the user's browser is not authenticated, success will be false. This endpoint should be used for determining if the user is currently logged in.
 
 The data payload is defined by the type **FFUser**.
+
+#Presentation Instance Endpoints
+###login(GET)
+    /api/generatePresentationInstance/:presid
+This GET endpoint will generate a new instance or "showing" of a given presentation, for live synchronization with viewers.
+
+The data payload is defined by the type **FFPresentationInstance**.
