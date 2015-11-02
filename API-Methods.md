@@ -16,7 +16,7 @@ This GET endpoint provides presentation info for a given presentation ID.
 
 The data payload is defined by the data type **FFPresentation**.
 
-###uploadPresentation (POST)
+###uploadPresentation (POST) - AUTHENTICATED USER REQUIRED
     /api/uploadPresentation
 This POST endpoint generates a Firefly presentation from a presentation file (e.g. pptx).
 
@@ -25,3 +25,18 @@ This endpoint expects arguments name and presentation, where name is the name of
 This endpoint expects this data to be multipart/form-data encoded. On success, the generated presentation object will be returned. 
 
 The data payload is defined by the data type **FFPresentation**.
+
+# Login Endpoints
+###login(GET)
+    /api/login/:redirect
+This GET endpoint will send the user's browser through the authentication process and then continue to the url given in the redirect parameter on success. The user account is retained in the user's browser through a session cookie.
+
+###logout(GET)
+    /api/logout
+This GET endpoint will end any user sessions stored on the user's session cookie.
+
+###getCurrentUserInfo(GET) - AUTHENTICATED USER REQUIRED
+    /api/getCurrentUserInfo
+This GET endpoint will return information about the currently logged in user. If the user's browser is not authenticated, success will be false. This endpoint should be used for determining if the user is currently logged in.
+
+The data payload is defined by the type **FFUser**.
