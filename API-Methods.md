@@ -28,7 +28,7 @@ The data payload is defined by the data type **FFPresentation**.
 
 # Login Endpoints
 ###login(GET)
-    /api/login/:redirect
+    /api/login?redirect=URL
 This GET endpoint will send the user's browser through the authentication process and then continue to the url given in the redirect parameter on success. The user account is retained in the user's browser through a session cookie. If login fails, the browser is redirected to the homepage.
 
 ###logout(GET)
