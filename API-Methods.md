@@ -49,3 +49,11 @@ This GET endpoint will generate a new instance or "showing" of a given presentat
 The user must own the presentation given in order to generate an instance of it.
 
 The data payload is defined by the type **FFPresentationInstance**.
+
+###postCurrentState(GET) - AUTH REQUIRED
+    /api/postCurrentState/:instanceid/:curslide/:curcontentid?
+This GET endpoint will update the state of a given presentation instance. The content id parameter is optional but indicates some user-submitted content is currently on screen.
+
+The user must own the presentation for the supplied instance given in order to use this endpoint.
+
+There is no data payload for this method, the success variable will be true/false as necessary.
