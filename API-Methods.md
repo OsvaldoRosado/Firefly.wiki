@@ -58,7 +58,7 @@ The user must own the presentation for the supplied instance given in order to u
 
 There is no data payload for this method, the success variable will be true/false as necessary.
 
-###getCurrentState(GET) - AUTH REQUIRED
+###getCurrentState(GET)
     /api/getCurrentState/:instanceid
 This GET endpoint will retrieve the state of a given presentation instance. Live presentation viewers should poll this frequently.
 
