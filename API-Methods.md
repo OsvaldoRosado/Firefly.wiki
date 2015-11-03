@@ -57,3 +57,9 @@ This GET endpoint will update the state of a given presentation instance. The co
 The user must own the presentation for the supplied instance given in order to use this endpoint.
 
 There is no data payload for this method, the success variable will be true/false as necessary.
+
+###getCurrentState(GET) - AUTH REQUIRED
+    /api/getCurrentState/:instanceid
+This GET endpoint will retrieve the state of a given presentation instance. Live presentation viewers should poll this frequently.
+
+There data payload is defined by the type **FFPresentationInstance**.
