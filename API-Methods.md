@@ -63,3 +63,9 @@ There is no data payload for this method, the success variable will be true/fals
 This GET endpoint will retrieve the state of a given presentation instance. Live presentation viewers should poll this frequently.
 
 There data payload is defined by the type **FFPresentationInstance**.
+
+###generateShortInstanceURL(GET)
+    /api/generateShortInstanceURL/:instanceid
+This GET endpoint will generate a shortlink for viewers to preview a given presentation instance
+
+There data payload is a URL on success.
