@@ -4,7 +4,7 @@ This document will list currently implemented API endpoints. Given the current s
 All API endpoints are accessible from `FIREFLY_SERVER/api/METHOD`.
 
 If you aren't running your own server, `FIREFLY_SERVER` will be http://onfirefly.ws  
-If you are running your own server, see Running Firefly on Your Own(page not ready).
+If you are running your own server, see [Running Firefly on Your Own](https://github.com/OsvaldoRosado/Firefly/wiki/Running-Firefly-on-Your-Own).
 
 All endpoints make responses in the form `{success:boolean, data:any}`  
 For successful responses, the data object typically follows a data type defined in [/shared/data-types.ts](https://github.com/OsvaldoRosado/Firefly/blob/master/shared/data-types.ts)
