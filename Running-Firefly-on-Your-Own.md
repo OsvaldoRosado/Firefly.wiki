@@ -1,0 +1,35 @@
+# Introduction
+The majority of Firefly is a typical MEAN stack installation. The main difference lies in the Firefly Server's interaction with a Firefly Processing Server, which operates on a typical ASP.NET setup. This guide will assist you in setting up Firefly Server and Firefly Processing Server locally or on a cloud hosting service.
+
+# Firefly Server
+## Requirements
+Hosts using Node.JS 0.12+ and NPM on Windows, Mac OS X, and Linux should be able to run the Firefly Server.
+Firefly Server requires a connection to a MongoDB database. The database does not need any pre-configuring. Firefly Server will create collections in the database as necessary.
+
+## Cloud Hosting Setup
+When using a cloud hosting service, such as Windows Azure, you may be able to run Firefly directly from this repository without code modifications. Use your provider's continuous deployment functionality to link your hosting to this repository's release branch (or your own fork). Your provider should automatically prepare Firefly's dependencies and determine how to run it from the contents of the `package.json` file. 
+
+You will need to configure Firefly in this production setup through the use of environment variables. See **Configuring Firefly Server** below for more information.
+
+## Manual Setup
+Acquire the latest stable version of Firefly by pulling the contents of the release branch of this repository to a folder on your desired hosting machine. From this folder, run the command `npm install` to install Firefly's dependencies. At this point, Firefly will need to be configured. See **Configuring Firefly Server** below for more information.
+
+After configuring your installation, you can run Firefly with `npm start`.
+
+## Configuring Firefly Server
+Firefly has a multitude of configuration options that affect its running. You will likely need to change these configuration options before being able to run Firefly Server on your own. These configuration options can be modified in `config.ts` or in environment variables. In development environments we suggest modifying `config.ts`. In production environments we suggest using environment variables, to keep production values for these options out of your repository.
+
+For a full listing of configuration options see `config.ts`. Below we describe the most important to get running:
+To change any of these options, modify the variable with the given name or supply an environment variable to your system with the given name.
+- **DEFAULT_PORT** - The port used for hosting when the *PORT* environment variable is not set. Can only be set in `config.ts`. Default: 8080
+- **MAIN_DOMAIN** - The domain production Firefly Server is hosted on. Default: http://onfirefly.ws
+- **PROCESSING_SERVER** - The address the Firefly Processing Server can be reached at. Default: http://vm.onfirefly.ws
+- **FILE_SERVER** - The base address where uploaded presentation files are kept. Default: https://fireflypresentations.blob.core.windows.net
+- **CAS_AUTH_URL** - The CAS server to trust for Firefly logins. Default: https://cas-auth.rpi.edu/cas
+- **CAS_AUTH_DOMAIN** - The domain associated with the CAS server being used. Default: rpi.edu
+- **SESSION_SECRET** - A key to use for protecting cookie data. Default: localhost secret
+- **APP_ADDRESS** - The current hosting address. Default: http://localhost:8080
+
+In addition to these there is a special configuration option for the MongoDB connection string. By default this connection string can be supplied in two ways. It can be the contents of a file named `db_connection.txt` in the Firefly Server root folder. This file is marked in the `.gitignore` file to ensure it does not end up in your git repository. It can also be supplied in an environment variable named `MONGODB_CONNECTION_STRING`. When using an environment variable the carrot character can be used for escaping special characters on Windows.
+
+**NOTE:** If you do not supply the MongoDB connection string Firefly Server will refuse to start.
