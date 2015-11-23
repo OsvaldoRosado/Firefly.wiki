@@ -46,6 +46,7 @@ The Firefly Processing Server Visual Studio Solution has only been tested and is
 
 ## Install
 - Acquire the latest Firefly Processing Server source from https://github.com/OsvaldoRosado/FireflyProcessing
+- Open `FireflyProcessing.sln` in Visual Studio 2015.
 - In the Solution Explorer, right-click the FireflyProcessing project and select Publish to use the Web Deploy wizard for deploying to your IIS installation. 
     - This is the most common method of IIS ASP.NET application deployment, but your configuration may vary. Ask your network administrator if your environment is specialized or for the values to use in the Web Deploy wizard.
 - Update your Firefly Server configuration to use your newly available Firefly Processing Server address for hosting.
